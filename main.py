@@ -2,9 +2,12 @@ import pygame
 
 pygame.init() 
 
+FPS = 60 
+
 # 1. Fenster
 resolution = WIDTH, HEIGHT = 1024, 768
 screen = pygame.display.set_mode(resolution)
+clock = pygame.time.Clock()
 
 #Player
 w , h = 100, 100
@@ -24,6 +27,7 @@ while running:
     screen.fill((0, 0, 0))
     pygame.draw.rect(screen, (255, 150, 0), player)
     pygame.display.flip()
+    clock.tick(FPS)
 
 pygame.quit()
 
